@@ -62,7 +62,14 @@ export function NewPieceSheet({
   lastSource,
   onSave,
   onClose,
+  title,
+  description,
+  saveLabel,
 }: {
+  /** Wording overrides, for when the sheet is used outside a sale. */
+  title?: string;
+  description?: string;
+  saveLabel?: string;
   open: boolean;
   /** Set when editing a piece already on this sale. */
   initial: PieceDraft | null;
@@ -101,7 +108,7 @@ export function NewPieceSheet({
     if (!open) return;
     const d = initial;
     const src = d ?? lastSource;
-    setSupplierId(src ? String(src.supplierId) : '');
+    setSupplierId(src?.supplierId ? String(src.supplierId) : '');
     setBillNo(src?.billNo ?? '');
     setBillDate(src?.billDate ?? defaultBillDate);
     setSupplierPaid(src?.supplierPaid ?? true);
@@ -193,8 +200,8 @@ export function NewPieceSheet({
     >
         <div className="flex items-center justify-between gap-3 px-4 sm:px-5 pt-4">
           <div>
-            <h3 className="text-[15px] font-semibold text-neutral-900">{initial ? 'Edit piece' : 'Create jewellery'}</h3>
-            <p className="text-xs text-neutral-500">Saved with the sale, with its cost and where it came from.</p>
+            <h3 className="text-[15px] font-semibold text-neutral-900">{title ?? (initial ? 'Edit piece' : 'Create jewellery')}</h3>
+            <p className="text-xs text-neutral-500">{description ?? 'Saved with the sale, with its cost and where it came from.'}</p>
           </div>
           <button type="button" onClick={onClose} aria-label="Close" className="p-2 -mr-2 rounded-md text-neutral-500 hover:bg-neutral-100">
             <X className="w-5 h-5" />
@@ -332,7 +339,7 @@ export function NewPieceSheet({
             Cancel
           </button>
           <button type="button" onClick={save} className="flex-1 px-4 py-3.5 sm:py-2.5 rounded-xl sm:rounded-lg bg-neutral-900 text-white text-[15px] sm:text-sm font-semibold">
-            {initial ? 'Save piece' : 'Add to sale'}
+            {saveLabel ?? (initial ? 'Save piece' : 'Add to sale')}
           </button>
         </div>
     </div>
