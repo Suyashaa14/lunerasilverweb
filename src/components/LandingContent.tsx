@@ -1,6 +1,12 @@
 import { useState } from 'react';
 import { cloudinaryImages } from '../lib/cloudinaryImages';
 
+const WHATSAPP_NUMBER = '9779861926919';
+
+function whatsappLink(message: string) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
 const products = [
   {
     name: 'Turtle Silver Ring',
@@ -145,6 +151,15 @@ export function LandingContent() {
                 <div className="landing-product-card-copy">
                   <h3>{product.name}</h3>
                   <p>{product.description}</p>
+                  <a
+                    className="landing-whatsapp-button"
+                    href={whatsappLink(`Hi Lunera Silver, I'm interested in the ${product.name}.`)}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Order ${product.name} on WhatsApp`}
+                  >
+                    Order on WhatsApp
+                  </a>
                 </div>
               </article>
             ))}
@@ -230,12 +245,21 @@ export function LandingContent() {
               requests. We will help you find the piece that feels right.
             </p>
             <div className="landing-contact-links">
-              <a className="landing-contact-link" href="mailto:lunerasilver@gmail.com">
+              <a className="landing-contact-link" href="mailto:lunerasilver14@gmail.com">
                 <span>Email</span>
-                <strong>lunerasilver@gmail.com</strong>
+                <strong>lunerasilver14@gmail.com</strong>
+              </a>
+              <a
+                className="landing-contact-link"
+                href={whatsappLink("Hi Lunera Silver, I'd like to ask about your jewellery.")}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span>WhatsApp</span>
+                <strong>Order on WhatsApp</strong>
               </a>
               <a className="landing-contact-link" href="tel:+9779861926919">
-                <span>Call / WhatsApp</span>
+                <span>Call</span>
                 <strong>9861926919</strong>
               </a>
               <a
@@ -279,7 +303,7 @@ export function LandingContent() {
           </nav>
 
           <div className="landing-footer-contact">
-            <a href="mailto:lunerasilver@gmail.com">lunerasilver@gmail.com</a>
+            <a href="mailto:lunerasilver14@gmail.com">lunerasilver14@gmail.com</a>
             <a href="tel:+9779861926919">9861926919</a>
             <a href="https://www.instagram.com/lunera_silver/" target="_blank" rel="noreferrer">
               @lunera_silver

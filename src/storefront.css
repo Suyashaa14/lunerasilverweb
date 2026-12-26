@@ -229,11 +229,11 @@
   z-index: 61;
   display: flex; flex-direction: column;
   transform: translateX(100%);
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
   font-family: "Jost", sans-serif;
-  box-shadow: -20px 0 60px rgba(0,0,0,0.25);
 }
-.cart-drawer.on { transform: translateX(0); }
+/* Shadow only while open: a closed drawer sits just off-screen and its shadow would show. */
+.cart-drawer.on { transform: translateX(0); box-shadow: -20px 0 60px rgba(0,0,0,0.25); }
 
 .cart-drawer-head {
   display: flex; align-items: center; justify-content: space-between;

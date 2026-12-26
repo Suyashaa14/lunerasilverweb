@@ -4125,6 +4125,26 @@ body,
   line-height: 1.5;
 }
 
+.landing-whatsapp-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  margin-top: 16px;
+  padding: 10px 18px;
+  background: #111;
+  font-family: "Jost", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.landing-whatsapp-button:hover {
+  background: #333;
+}
+
 .landing-gallery {
   overflow: hidden;
   background:
@@ -5225,13 +5245,14 @@ body:has(.admin-shell) {
     background:
       linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(250, 248, 243, 0.98)),
       #fff !important;
-    box-shadow: -28px 0 60px rgba(0, 0, 0, 0.15) !important;
+    box-shadow: none !important;
     transform: translateX(105%);
     transition: transform 0.28s ease;
     backdrop-filter: blur(14px);
   }
 
   .simple-header-nav.is-open {
+    box-shadow: -28px 0 60px rgba(0, 0, 0, 0.15) !important;
     transform: translateX(0);
   }
 
